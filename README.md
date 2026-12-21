@@ -12,8 +12,8 @@ This repository contains version-specific build projects so the same mod can be 
 
 | Minecraft target | Java | Build directory | Current status |
 |---|---:|---|---|
-| 1.21.11 | 21 | `versions/1.21.11` | Port prepared; needs build and in-game verification |
-| 26.4.1 | 25 | `versions/26.4.1` | 0.2.0 runtime UI tested; 0.2.1 classifier fix needs retesting |
+| 1.21.11 | 21 | versions/1.21.11 | Port prepared; needs build and in-game verification |
+| 26.4.1 | 25 | versions/26.4.1 | 0.2.0 runtime UI tested; 0.2.1 classifier fix needs retesting |
 
 These are the targets currently included. Other 1.21.x and 26.x releases are **not automatically supported**; they will be added after their own build and runtime checks.
 
@@ -39,17 +39,13 @@ The repository uses one shared Gradle wrapper. Each target keeps its own Gradle 
 
 Build one target:
 
-```powershell
-.\gradlew.bat -p versions\26.4.1 clean build
-```
+    .\gradlew.bat -p versions\26.4.1 clean build
 
 Or run the helper from the repository root to build both targets sequentially:
 
-```powershell
-.\BUILD-ALL.bat
-```
+    .\BUILD-ALL.bat
 
-The distributable JAR is the file in that target's `build/libs/` directory that does **not** end in `-sources.jar` or `-dev.jar`.
+The distributable JAR is the file in that target's build/libs/ directory that does **not** end in -sources.jar or -dev.jar.
 
 ## Development and CI
 
@@ -57,11 +53,11 @@ GitHub Actions builds each configured target on pushes and pull requests. Each t
 
 ## Privacy
 
-Reports are stored in the Minecraft game directory under `why-disconnect/`. The original disconnect message is preserved for troubleshooting and may contain server details. Review a report before sharing it. WhyDisconnect does not transmit the report.
+Reports are stored in the Minecraft game directory under why-disconnect/. The original disconnect message is preserved for troubleshooting and may contain server details. Review a report before sharing it. WhyDisconnect does not transmit the report.
 
 ## License
 
-Original project source is licensed under the [MIT License](LICENSE). Third-party libraries and tools retain their own licenses.
+Original project source is licensed under the MIT License (LICENSE). Third-party libraries and tools retain their own licenses; see THIRD-PARTY-NOTICES.md.
 
 ## AI-assisted development disclosure
 
