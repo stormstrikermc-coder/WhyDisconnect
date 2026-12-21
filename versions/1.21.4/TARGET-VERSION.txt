@@ -1,0 +1,4 @@
+Minecraft 1.21.4 only
+Fabric API 0.119.4+1.21.4
+Fabric Loader 0.18.4
+Java 21+
