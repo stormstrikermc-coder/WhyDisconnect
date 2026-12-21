@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "whydisconnect",
+  "version": "${version}",
+  "name": "WhyDisconnect",
+  "description": "Explains common Minecraft connection and disconnect errors locally.",
+  "authors": [
+    "Stxrm Studios"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "studio.stxrm.whydisconnect.client.WhyDisconnectClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "whydisconnect.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.155.5",
+    "minecraft": "26.1.1",
+    "java": ">=25"
+  }
+}
