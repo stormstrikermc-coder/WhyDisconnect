@@ -1,0 +1,47 @@
+name: Build Minecraft targets
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Minecraft ${{ matrix.minecraft }} (Java ${{ matrix.java }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: '1.21.11'
+            java: '21'
+            directory: 'versions/1.21.11'
+          - minecraft: '26.4.1'
+            java: '25'
+            directory: 'versions/26.4.1'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Build mod
+        run: bash ./gradlew -p "${{ matrix.directory }}" clean build
+
+      - name: Upload build outputs
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: whydisconnect-minecraft-${{ matrix.minecraft }}
+          path: ${{ matrix.directory }}/build/libs/*.jar
+          if-no-files-found: error

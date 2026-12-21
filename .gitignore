@@ -1,0 +1,22 @@
+# Gradle outputs and caches
+**/.gradle/
+**/build/
+**/out/
+**/classes/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Runtime data and diagnostics
+**/run/
+**/why-disconnect/
+*.log
+hs_err_*.log
+*.hprof
+*.jfr
+.DS_Store
