@@ -8,18 +8,37 @@ WhyDisconnect reads the reason Minecraft displays on its native disconnect scree
 
 ## One project, multiple Minecraft versions
 
-This repository contains version-specific build projects so the same mod can be distributed through **one Modrinth project page** while each Minecraft generation receives the correct compatible JAR.
+This is one source repository and one intended Modrinth project. The source is organized into version-specific build folders because Minecraft generations use different mapping and rendering toolchains. GitHub Actions builds each folder independently; compatible JARs are intended to be published as separate files on the same Modrinth project page.
 
-| Minecraft target | Java | Build directory | Current status |
-|---|---:|---|---|
-| 1.21.11 | 21 | versions/1.21.11 | Port prepared; needs build and in-game verification |
-| 26.4.1 | 25 | versions/26.4.1 | 0.2.0 runtime UI tested; 0.2.1 classifier fix needs retesting |
+The repository currently contains every stable Java release in the 1.21 series and the stable 26.x releases available when this matrix was prepared:
 
-These are the targets currently included. Other 1.21.x and 26.x releases are **not automatically supported**; they will be added after their own build and runtime checks.
+| Minecraft | Java | Directory |
+|---|---:|---|
+| 1.21 | 21 | versions/1.21 |
+| 1.21.1 | 21 | versions/1.21.1 |
+| 1.21.2 | 21 | versions/1.21.2 |
+| 1.21.3 | 21 | versions/1.21.3 |
+| 1.21.4 | 21 | versions/1.21.4 |
+| 1.21.5 | 21 | versions/1.21.5 |
+| 1.21.6 | 21 | versions/1.21.6 |
+| 1.21.7 | 21 | versions/1.21.7 |
+| 1.21.8 | 21 | versions/1.21.8 |
+| 1.21.9 | 21 | versions/1.21.9 |
+| 1.21.10 | 21 | versions/1.21.10 |
+| 1.21.11 | 21 | versions/1.21.11 |
+| 26.1 | 25 | versions/26.1 |
+| 26.1.1 | 25 | versions/26.1.1 |
+| 26.1.2 | 25 | versions/26.1.2 |
+| 26.2 | 25 | versions/26.2 |
+| 26.3 | 25 | versions/26.3 |
+| 26.4 | 25 | versions/26.4 |
+| 26.4.1 | 25 | versions/26.4.1 |
+
+Snapshots and prereleases are not included in this stable matrix. New stable Minecraft releases can be added to the same repository and workflow.
 
 ## Features
 
-- Captures the original reason from Minecraft's disconnect screen, including failed initial server connections.
+- Captures the original reason from Minecraft's native disconnect screen, including failed initial connections.
 - Local explanations for common version mismatches, mod/loader mismatches, connection resets, timeouts, unreachable servers, authentication issues, and access restrictions.
 - In-game diagnostic screen.
 - Copyable local report.
@@ -30,26 +49,19 @@ A diagnosis is an interpretation of the message Minecraft provides, not proof of
 
 ## Build on Windows
 
-Install the required JDKs:
-
-- JDK 21 for Minecraft 1.21.11.
-- JDK 25 for Minecraft 26.4.1.
-
-The repository uses one shared Gradle wrapper. Each target keeps its own Gradle build and dependency configuration in its version folder.
+Install JDK 21 for the legacy 1.21.x targets and JDK 25 for 26.x targets.
 
 Build one target:
 
     .\gradlew.bat -p versions\26.4.1 clean build
 
-Or run the helper from the repository root to build both targets sequentially:
+Or run BUILD-ALL.bat from the repository root to build the full matrix with the currently selected Java runtime. If your local setup cannot build both toolchain generations under one JDK, use the GitHub Actions matrix, which selects JDK 21 or JDK 25 per target.
 
-    .\BUILD-ALL.bat
+The installable JAR is in that target's build/libs directory. Do not install the -sources or -dev JAR.
 
-The distributable JAR is the file in that target's build/libs/ directory that does **not** end in -sources.jar or -dev.jar.
+## CI and verification status
 
-## Development and CI
-
-GitHub Actions builds each configured target on pushes and pull requests. Each target is compiled using its required Java version. CI artifacts are for validation; a target should only be marked as supported after its build and in-game behavior have been checked.
+Every push and pull request runs a 19-target build matrix. A passing CI build proves that the project compiles for that target; it does not by itself prove the in-game disconnect hook, UI behavior, or classifier accuracy. Runtime testing is still required per version before it is advertised as fully verified.
 
 ## Privacy
 

@@ -14,11 +14,63 @@ jobs:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
+      max-parallel: 5
       matrix:
         include:
+          - minecraft: '1.21'
+            java: '21'
+            directory: 'versions/1.21'
+          - minecraft: '1.21.1'
+            java: '21'
+            directory: 'versions/1.21.1'
+          - minecraft: '1.21.2'
+            java: '21'
+            directory: 'versions/1.21.2'
+          - minecraft: '1.21.3'
+            java: '21'
+            directory: 'versions/1.21.3'
+          - minecraft: '1.21.4'
+            java: '21'
+            directory: 'versions/1.21.4'
+          - minecraft: '1.21.5'
+            java: '21'
+            directory: 'versions/1.21.5'
+          - minecraft: '1.21.6'
+            java: '21'
+            directory: 'versions/1.21.6'
+          - minecraft: '1.21.7'
+            java: '21'
+            directory: 'versions/1.21.7'
+          - minecraft: '1.21.8'
+            java: '21'
+            directory: 'versions/1.21.8'
+          - minecraft: '1.21.9'
+            java: '21'
+            directory: 'versions/1.21.9'
+          - minecraft: '1.21.10'
+            java: '21'
+            directory: 'versions/1.21.10'
           - minecraft: '1.21.11'
             java: '21'
             directory: 'versions/1.21.11'
+          - minecraft: '26.1'
+            java: '25'
+            directory: 'versions/26.1'
+          - minecraft: '26.1.1'
+            java: '25'
+            directory: 'versions/26.1.1'
+          - minecraft: '26.1.2'
+            java: '25'
+            directory: 'versions/26.1.2'
+          - minecraft: '26.2'
+            java: '25'
+            directory: 'versions/26.2'
+          - minecraft: '26.3'
+            java: '25'
+            directory: 'versions/26.3'
+          - minecraft: '26.4'
+            java: '25'
+            directory: 'versions/26.4'
           - minecraft: '26.4.1'
             java: '25'
             directory: 'versions/26.4.1'
@@ -38,10 +90,13 @@ jobs:
       - name: Build mod
         run: bash ./gradlew -p "${{ matrix.directory }}" clean build
 
-      - name: Upload build outputs
+      - name: Upload installable JAR
         if: success()
         uses: actions/upload-artifact@v7
         with:
           name: whydisconnect-minecraft-${{ matrix.minecraft }}
-          path: ${{ matrix.directory }}/build/libs/*.jar
+          path: |
+            ${{ matrix.directory }}/build/libs/*.jar
+            !${{ matrix.directory }}/build/libs/*-sources.jar
+            !${{ matrix.directory }}/build/libs/*-dev.jar
           if-no-files-found: error

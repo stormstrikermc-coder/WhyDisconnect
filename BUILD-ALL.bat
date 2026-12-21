@@ -1,35 +1,71 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set "FAILED=0"
 
 echo ==========================================
 echo  WhyDisconnect - Stxrm Studios
 echo  Building all configured Minecraft targets
 echo ==========================================
+echo.
+echo This helper uses the currently selected Java runtime.
+echo JDK 21 is required for the 1.21.x projects; JDK 25 is required for 26.x.
+echo If a target cannot be built with this runtime, use the GitHub Actions matrix.
+echo.
 
-call :build_target "1.21.11" "21"
+set "FAILED=0"
+call :build_target "1.21"
 if errorlevel 1 set "FAILED=1"
-call :build_target "26.4.1" "25"
+call :build_target "1.21.1"
 if errorlevel 1 set "FAILED=1"
-
+call :build_target "1.21.2"
+if errorlevel 1 set "FAILED=1"
+call :build_target "1.21.3"
+if errorlevel 1 set "FAILED=1"
+call :build_target "1.21.4"
+if errorlevel 1 set "FAILED=1"
+call :build_target "1.21.5"
+if errorlevel 1 set "FAILED=1"
+call :build_target "1.21.6"
+if errorlevel 1 set "FAILED=1"
+call :build_target "1.21.7"
+if errorlevel 1 set "FAILED=1"
+call :build_target "1.21.8"
+if errorlevel 1 set "FAILED=1"
+call :build_target "1.21.9"
+if errorlevel 1 set "FAILED=1"
+call :build_target "1.21.10"
+if errorlevel 1 set "FAILED=1"
+call :build_target "1.21.11"
+if errorlevel 1 set "FAILED=1"
+call :build_target "26.1"
+if errorlevel 1 set "FAILED=1"
+call :build_target "26.1.1"
+if errorlevel 1 set "FAILED=1"
+call :build_target "26.1.2"
+if errorlevel 1 set "FAILED=1"
+call :build_target "26.2"
+if errorlevel 1 set "FAILED=1"
+call :build_target "26.3"
+if errorlevel 1 set "FAILED=1"
+call :build_target "26.4"
+if errorlevel 1 set "FAILED=1"
+call :build_target "26.4.1"
+if errorlevel 1 set "FAILED=1"
+echo.
 if "%FAILED%"=="1" (
-  echo.
-  echo One or more target builds failed. Review the output above.
+  echo One or more builds failed. Review the output above.
   exit /b 1
 )
-echo.
-echo All configured target builds succeeded.
+echo All configured targets built successfully.
 exit /b 0
 
 :build_target
 echo.
-echo --- Minecraft %~1 (requires JDK %~2) ---
+echo --- Minecraft %~1 ---
 call gradlew.bat -p "versions\%~1" clean build
-set "RESULT=%ERRORLEVEL%"
-if "%RESULT%"=="0" (
-  echo Build passed for Minecraft %~1.
-) else (
-  echo Build failed for Minecraft %~1.
+if errorlevel 1 (
+  echo FAILED: Minecraft %~1
+  exit /b 1
 )
-exit /b %RESULT%
+echo PASSED: Minecraft %~1
+exit /b 0
