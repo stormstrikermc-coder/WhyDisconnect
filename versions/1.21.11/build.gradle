@@ -29,7 +29,7 @@ processResources {
     def version = project.version
     inputs.property "version", version
     filesMatching("fabric.mod.json") {
-        expand "version", version
+        expand "version": version
     }
 }
 
